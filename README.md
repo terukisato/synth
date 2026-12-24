@@ -1,6 +1,8 @@
 # Shiosai
 
-A pocket synthesizer that runs in the browser, built with HTML, CSS and the Web Audio API. No frameworks, no audio libraries and nothing to install: the whole instrument is one file.
+A pocket synthesizer that runs in the browser, built with HTML, CSS and the Web Audio API. No frameworks and no audio libraries: the whole instrument is one file. Play it on the web, or install it as an app that works offline.
+
+**Play it: [shiosai.terukisato.dev](https://shiosai.terukisato.dev/)**
 
 ![Shiosai playing a chord on a computer](screenshot.png)
 
@@ -10,7 +12,7 @@ A pocket synthesizer that runs in the browser, built with HTML, CSS and the Web 
 
 ## Getting started
 
-Open `index.html` in a web browser, then press a key. Browsers only allow sound after you click, tap or press something, so the synth starts with your first note.
+Go to [shiosai.terukisato.dev](https://shiosai.terukisato.dev/), or open `index.html` in a web browser, then press a key. Browsers only allow sound after you click, tap or press something, so the synth starts with your first note.
 
 - **Computer:** play with the mouse or the computer keyboard.
 - **Phone or tablet:** play by touch. The keys stay at the bottom of a phone's screen while you scroll the controls.
@@ -103,6 +105,24 @@ The key letters choice is remembered in your browser. Sounds and patterns are no
 
 ---
 
+## Install as an app
+
+Installed, Shiosai has its own icon, opens in its own window without the browser's address bar, and works without a connection.
+
+**Android phone or tablet**
+1. Open [shiosai.terukisato.dev](https://shiosai.terukisato.dev/) in Chrome.
+2. Tap **⋮**, then **Install app** (on some devices, **Add to Home screen** and then **Install**).
+
+**iPhone or iPad**
+1. Open the same address in Safari.
+2. Tap **Share**, then **Add to Home Screen**.
+
+**Computer:** in Chrome or Edge, use the install icon in the address bar.
+
+Updates arrive by themselves the next time you open the app with a connection.
+
+---
+
 ## On a phone
 
 <img src="screenshot-phone.png" alt="Shiosai on a phone, with the keys at the bottom of the screen" width="300">
@@ -111,7 +131,7 @@ The key letters choice is remembered in your browser. Sounds and patterns are no
 
 ## For developers
 
-Everything is in `index.html`, in numbered and commented sections. There is no build step.
+The synth is all in `index.html`, in numbered and commented sections. There is no build step. The other files are for installing it as an app, which needs the page to be on a web server.
 
 - **No clicks:** the oscillators run all the time and each voice is opened and closed by its amp envelope. Control changes are smoothed.
 - **Steady timing:** notes are scheduled ahead on the audio clock, driven by a timer in a worker, so a busy page or background tab doesn't upset the beat.
@@ -120,10 +140,16 @@ Everything is in `index.html`, in numbered and commented sections. There is no b
 It has been tested in Microsoft Edge at phone, tablet and desktop sizes.
 
 ```
-├── index.html            ← The synth
-├── favicon.svg           ← The icon (a copy; the synth has it built in)
-├── screenshot.png        ← Picture for this README
-├── screenshot-phone.png  ← Picture for this README
+├── index.html             ← The synth
+├── manifest.json          ← App name, colours and icons
+├── sw.js                  ← Offline copy
+├── icon-192.png           ← App icon
+├── icon-512.png           ← App icon, large
+├── icon-maskable-512.png  ← App icon for Android, cut to the device's shape
+├── apple-touch-icon.png   ← App icon for iPhone and iPad
+├── favicon.svg            ← The icon's original (the tab icon is built into the synth)
+├── screenshot.png         ← Picture for this README
+├── screenshot-phone.png   ← Picture for this README
 └── README.md
 ```
 
